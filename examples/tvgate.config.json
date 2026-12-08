@@ -1,0 +1,9 @@
+{
+  "roots": [
+    "opt",
+    "usr/bin",
+    "usr/local/bin"
+  ],
+  "maxDepth": 4,
+  "maxFiles": 20000
+}

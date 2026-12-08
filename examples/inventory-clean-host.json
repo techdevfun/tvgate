@@ -1,0 +1,55 @@
+{
+  "tool": "tvgate",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-08T07:10:50.390Z",
+  "hostname": "host-b",
+  "os": "linux",
+  "root": "test/fixtures/clean-host",
+  "coverage": {
+    "roots": [
+      "test/fixtures/clean-host/opt",
+      "test/fixtures/clean-host/usr/bin",
+      "test/fixtures/clean-host/usr/local/bin"
+    ],
+    "maxDepth": 4,
+    "maxFiles": 20000,
+    "filesScanned": 4,
+    "walkTruncated": false,
+    "sources": [
+      "known-path",
+      "filesystem-walk",
+      "service"
+    ]
+  },
+  "installs": [
+    {
+      "product": "Host",
+      "platform": "linux",
+      "branch": "15.84",
+      "version": "15.84.7",
+      "fixedBuild": "15.84.7",
+      "path": "test/fixtures/clean-host/opt/teamviewer-host/teamviewer",
+      "source": "known-path",
+      "serviceRunning": true,
+      "processRunning": false,
+      "verdict": "SAFE",
+      "reason": "15.84.7 is at or above the fixed build 15.84.7 for branch 15.84"
+    },
+    {
+      "product": "Full Client",
+      "platform": "linux",
+      "branch": "15.84",
+      "version": "15.84.7",
+      "fixedBuild": "15.84.7",
+      "path": "test/fixtures/clean-host/opt/teamviewer/teamviewer",
+      "source": "known-path",
+      "serviceRunning": true,
+      "processRunning": false,
+      "verdict": "SAFE",
+      "reason": "15.84.7 is at or above the fixed build 15.84.7 for branch 15.84"
+    }
+  ],
+  "verdict": "SAFE",
+  "patchWindowDays": 1,
+  "disclosureDate": "2026-12-07"
+}

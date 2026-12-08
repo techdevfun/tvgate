@@ -1,0 +1,82 @@
+{
+  "tool": "tvgate",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-08T07:10:50.263Z",
+  "hostname": "host-a",
+  "os": "linux",
+  "root": "test/fixtures/fleet-mixed",
+  "coverage": {
+    "roots": [
+      "test/fixtures/fleet-mixed/opt",
+      "test/fixtures/fleet-mixed/usr/bin",
+      "test/fixtures/fleet-mixed/usr/local/bin"
+    ],
+    "maxDepth": 4,
+    "maxFiles": 20000,
+    "filesScanned": 8,
+    "walkTruncated": false,
+    "sources": [
+      "known-path",
+      "filesystem-walk",
+      "service",
+      "process"
+    ]
+  },
+  "installs": [
+    {
+      "product": "Host",
+      "platform": "linux",
+      "branch": "14.7",
+      "version": "14.7.48800",
+      "fixedBuild": "14.7.48883",
+      "path": "test/fixtures/fleet-mixed/opt/teamviewer-host/teamviewer",
+      "source": "known-path",
+      "serviceRunning": true,
+      "processRunning": true,
+      "verdict": "EXPOSED",
+      "reason": "14.7.48800 is below the fixed build 14.7.48883 for branch 14.7 and the service/process is running"
+    },
+    {
+      "product": "Full Client",
+      "platform": "windows",
+      "branch": "13.2",
+      "version": "13.2.36200",
+      "fixedBuild": "13.2.36233",
+      "path": "test/fixtures/fleet-mixed/opt/teamviewer-legacy/teamviewer",
+      "source": "known-path",
+      "serviceRunning": true,
+      "processRunning": true,
+      "verdict": "EXPOSED",
+      "reason": "13.2.36200 is below the fixed build 13.2.36233 for branch 13.2 and the service/process is running"
+    },
+    {
+      "product": "QuickSupport Portable",
+      "platform": "linux",
+      "branch": "15.84",
+      "version": "15.82.0",
+      "fixedBuild": "15.84.7",
+      "path": "test/fixtures/fleet-mixed/opt/teamviewer-qs/TeamViewerQS",
+      "source": "filesystem-walk",
+      "serviceRunning": null,
+      "processRunning": true,
+      "verdict": "EXPOSED",
+      "reason": "15.82.0 is below the fixed build 15.84.7 for branch 15.84; a portable client found on disk can run at any time"
+    },
+    {
+      "product": "Full Client",
+      "platform": "linux",
+      "branch": "15.84",
+      "version": "15.84.7",
+      "fixedBuild": "15.84.7",
+      "path": "test/fixtures/fleet-mixed/opt/teamviewer/teamviewer",
+      "source": "known-path",
+      "serviceRunning": true,
+      "processRunning": true,
+      "verdict": "SAFE",
+      "reason": "15.84.7 is at or above the fixed build 15.84.7 for branch 15.84"
+    }
+  ],
+  "verdict": "EXPOSED",
+  "patchWindowDays": 1,
+  "disclosureDate": "2026-12-07"
+}

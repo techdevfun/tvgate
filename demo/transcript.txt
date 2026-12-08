@@ -1,0 +1,78 @@
+# tvgate demo - real CLI output
+# (init -> scan fleet-mixed -> check GATE FAIL -> playbook -> explain cve)
+
+$ tvgate init
+init: wrote tvgate.json
+init: wrote tvgate.config.json
+init: edit tvgate.json (allowlist installs you already know about), then run: tvgate scan
+
+$ tvgate scan fleet-mixed --as-of 2026-12-08
+tvgate scan: fleet-mixed (as of 2026-12-08)
+coverage: roots fleet-mixed/opt, fleet-mixed/usr/bin, fleet-mixed/usr/local/bin; depth 4; 8 files scanned; sources: known-path, filesystem-walk, service, process
+patch window: day 1 since disclosure 2026-12-07 (bulletin TV-2026-1017, CVE-2026-125690, CVSS 10.0)
+
+PRODUCT                VERSION        BRANCH  FIXED          VERDICT   PATH
+Host                   14.7.48800     14.7    14.7.48883     EXPOSED   fleet-mixed/opt/teamviewer-host/teamviewer
+Full Client            13.2.36200     13.2    13.2.36233     EXPOSED   fleet-mixed/opt/teamviewer-legacy/teamviewer
+QuickSupport Portable  15.82.0        15.84   15.84.7        EXPOSED   fleet-mixed/opt/teamviewer-qs/TeamViewerQS
+Full Client            15.84.7        15.84   15.84.7        SAFE      fleet-mixed/opt/teamviewer/teamviewer
+
+- fleet-mixed/opt/teamviewer-host/teamviewer: 14.7.48800 is below the fixed build 14.7.48883 for branch 14.7 and the service/process is running
+- fleet-mixed/opt/teamviewer-legacy/teamviewer: 13.2.36200 is below the fixed build 13.2.36233 for branch 13.2 and the service/process is running
+- fleet-mixed/opt/teamviewer-qs/TeamViewerQS: 15.82.0 is below the fixed build 15.84.7 for branch 15.84; a portable client found on disk can run at any time
+- fleet-mixed/opt/teamviewer/teamviewer: 15.84.7 is at or above the fixed build 15.84.7 for branch 15.84
+
+Verdict: EXPOSED (3 exposed, 0 at-risk, 0 unknown, 1 safe) - exit 1
+
+$ tvgate check --root fleet-mixed --as-of 2026-12-08
+GATE FAIL - EXPOSED (3 exposed, 0 at-risk, 0 unknown) - patch window day 1; run: tvgate playbook
+exit: 1
+
+$ tvgate playbook --os linux
+tvgate playbook (linux) - TV-2026-1017, checked 2026-12-08
+
+First-hour stopgap for CVE-2026-125690 (bulletin TV-2026-1017). These are commands for YOU to run; tvgate never runs them. The server-side block (unpatched devices only accept partners they have connected to before) is a speed bump, not a patch: patch anyway.
+
+1. Stop TeamViewer (until patched)
+  $ sudo systemctl stop teamviewerd
+  $ sudo systemctl disable teamviewerd
+  $ pkill -f teamviewer
+  Note: The vendor's own advice when an immediate update is not possible: stop the applications and services until the update is applied.
+
+2. Update to 15.84.7 (or the fixed build for your branch)
+  $ Download teamviewer_amd64.deb from teamviewer.com, then:
+  $ sudo dpkg -i teamviewer_amd64.deb
+  $ Or: sudo apt update && sudo apt install --only-upgrade teamviewer
+  Note: Legacy branches: 14.7.48883, 13.2.154025 (Linux). QuickSupport portable: delete the file, then download a fresh one.
+
+3. Verify
+  $ tvgate scan
+  $ tvgate check
+  Note: check must print GATE PASS and exit 0 before you call the host done.
+
+$ tvgate explain cve
+explain: CVE-2026-125690 (bulletin TV-2026-1017)
+
+A vulnerability chain in TeamViewer clients could allow an attacker
+to execute code on an affected device over a network. Unauthenticated,
+no user interaction, low complexity. Reported through the vendor bug
+bounty program on 2026-12-04; bulletin published 2026-12-07.
+CVSS 3.1 base score 10.0 (Critical). Vector: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H.
+
+Affected: TeamViewer Remote, TeamViewer Tensor, TeamViewer ONE.
+Not affected: TeamViewer DEX, TeamViewer Frontline, TeamViewer Engage.
+
+Exploitation: at the time of publication there is NO indication the
+chain has been exploited, and to the best of the vendor's knowledge it
+was not publicly known before the bulletin. Do not claim otherwise.
+
+Fixed desktop build for the current branch: 15.84.7 (Full Client,
+Host, QuickSupport, Portable, Windows ARM; Windows, Linux, macOS).
+Legacy branches have their own fixed builds - see `tvgate explain branches`.
+
+If you cannot patch now, the vendor's own advice is to stop the
+TeamViewer applications and services until the update is applied.
+
+Source: https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/
+CVE record: https://www.cve.org/CVERecord?id=CVE-2026-125690
+Checked: 2026-12-08
